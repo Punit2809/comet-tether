@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070518">
+  <title>Comet Tether</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Comet Tether game area"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="stat"><span class="label">SCORE</span><b id="score">0</b></div>
+    <div id="hearts" aria-label="Health"></div>
+    <div class="stat right"><span class="label">BEST</span><b id="hudBest">0</b></div>
+  </div>
+
+  <div id="tools">
+    <button id="helpBtn" class="icon" aria-label="How to play" title="How to play (H)">?</button>
+    <button id="muteBtn" class="icon" aria-label="Mute sound"></button>
+    <button id="pauseBtn" class="icon hidden" aria-label="Pause"></button>
+  </div>
+
+  <section id="startScreen" class="screen">
+    <h1><span>COMET</span><span>TETHER</span></h1>
+    <p class="tag">Your tail is your blade.</p>
+    <ul class="how">
+      <li><i class="dot cyan"></i><span><b>Move</b> your comet: mouse, drag, WASD or arrows</span></li>
+      <li><i class="dot gold"></i><span><b>Swing</b> to stretch the tether. A bright tether slices shards</span></li>
+      <li><i class="dot red"></i><span><b>Avoid</b> touching enemies and red void mines</span></li>
+    </ul>
+    <button id="playBtn" class="big">PLAY</button>
+    <p class="small">Best: <b id="startBest">0</b></p>
+  </section>
+
+  <section id="pauseScreen" class="screen hidden">
+    <h2>PAUSED</h2>
+    <button id="resumeBtn" class="big">RESUME</button>
+    <button id="restartBtn" class="big ghost">RESTART</button>
+    <p class="small">P to pause or resume · M to mute</p>
+  </section>
+
+  <section id="overScreen" class="screen hidden">
+    <h2 id="overTitle">TETHER LOST</h2>
+    <div id="finalScore">0</div>
+    <p id="newBest" class="hidden">NEW BEST!</p>
+    <p class="small">Best <b id="overBest">0</b> · Time <b id="overTime">0:00</b> · Max combo <b id="overCombo">0</b></p>
+    <div class="row">
+      <button id="reviveBtn" class="big hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 10l6-4v12l-6-4z"/></svg>WATCH AD: REVIVE</button>
+      <button id="againBtn" class="big">PLAY AGAIN</button>
+    </div>
+    <p id="adNote" class="small"></p>
+  </section>
+
+  <section id="helpScreen" class="screen hidden" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">HOW TO PLAY</h2>
+    <div class="how help">
+      <h3>3 easy steps</h3>
+      <p><b>1. Move.</b> Use the mouse, WASD or arrow keys. On a phone, drag your finger.</p>
+      <p><b>2. Swing in circles.</b> This stretches the line behind you. When it glows bright, it cuts enemies. A thin dotted line cannot cut.</p>
+      <p><b>3. Stay safe.</b> Do not let enemies touch your blue comet. You have 3 hearts.</p>
+      <h3>Watch out</h3>
+      <p><b class="red">Red spiky mines</b> cannot be cut. Keep away from them.</p>
+      <p><b>Orange squares</b> aim with a dotted line, then charge. Move out of the way.</p>
+      <h3>Power-ups (touch with your comet)</h3>
+      <p><b class="gold">Overdrive:</b> the line always cuts. <b class="cyan">Shield:</b> blocks one hit. <b>Slow Time:</b> enemies slow down. <b>Magnet:</b> pulls in gold stardust. <b>Nova:</b> clears the screen.</p>
+      <h3>Score more</h3>
+      <p>Cut many enemies quickly to build a chain, up to x8 points.</p>
+    </div>
+    <button id="helpCloseBtn" class="big">GOT IT</button>
+  </section>
+
+  <div id="adBlocker" class="hidden"></div>
+  <script src="game.js"></script>
+</body>
+</html>
